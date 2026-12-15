@@ -72,12 +72,15 @@ types/                 shared type lintas layer/non-frontend
 
 ## Prasyarat
 
-- Node.js `^20.19.0` atau `>=22.12.0`
+- Node.js `^22.22.3`, `^24.15.0`, atau `>=26.0.0` (sesuai kebutuhan Nuxt yang telah menerima perbaikan keamanan)
 - pnpm `10.32.1`
 - Project Supabase aktif
 - Bucket storage Supabase yang dibutuhkan aplikasi
 - Kredensial SMTP untuk fitur email
 - Candidate service eksternal jika mode integrasi `hrd_pintu` dipakai
+
+Gunakan Node.js 24 LTS untuk development dan validasi (`nvm use`, mengikuti `.nvmrc`).
+Pastikan runtime deployment juga memenuhi persyaratan Node.js di atas.
 
 ## Instalasi
 
