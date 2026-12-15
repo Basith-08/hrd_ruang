@@ -4,7 +4,7 @@ export function stripLeadingNumberCode(value: string | number | null | undefined
   }
 
   const normalizedValue = String(value).trim()
-  const withoutCodePrefix = normalizedValue.replace(/^\d+\s*[.)-:]?\s*/, '').trim()
+  const withoutCodePrefix = normalizedValue.replace(/^\d+\s*[.):-]?\s*/, '').trim()
 
   return withoutCodePrefix || normalizedValue
 }

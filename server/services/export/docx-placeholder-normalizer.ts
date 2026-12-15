@@ -6,11 +6,16 @@ const xmlTagPattern = /<[^>]+>/g
 
 export function normalizeXmlPlaceholderMarkup(xmlContent: string) {
   return xmlContent.replace(fragmentedPlaceholderPattern, (fragment) => {
-    if (!fragment.includes('<')) {
+    if (!fragment.includes('<') && !fragment.includes('>')) {
       return fragment
     }
 
-    return fragment.replace(xmlTagPattern, '')
+    // Join the text between Word runs, escaping any leftover tag delimiters
+    // before joining so malformed markup cannot become active XML.
+    return fragment
+      .split(xmlTagPattern)
+      .map((text) => text.replace(/[<>]/g, (character) => (character === '<' ? '&lt;' : '&gt;')))
+      .join('')
   })
 }
 
